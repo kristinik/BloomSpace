@@ -1,0 +1,39 @@
+@startuml
+class Bouquet { 
+ name
+ price
+ cost()
+ description()
+}
+class BouquetBuilder <<Builder>>
+class BouquetDecorator <<Decorator>>
+abstract class CardStrategy <<Strategy>>
+class BonusCard
+class GoldCard
+class SocialCard
+abstract class DeliveryStrategy <<Strategy>>
+class Pickup
+class Courier
+class Express
+class EventPublisher <<Observer>>
+class DatabaseObserver <<Observer>>
+class FlaskController
+class SQLite
+BouquetBuilder ..> Bouquet : builds
+BouquetDecorator o--> Bouquet : wraps
+BouquetDecorator o--> BouquetDecorator : wraps
+CardStrategy <|-- BonusCard
+CardStrategy <|-- GoldCard
+CardStrategy <|-- SocialCard
+DeliveryStrategy <|-- Pickup
+DeliveryStrategy <|-- Courier
+DeliveryStrategy <|-- Express
+EventPublisher o--> DatabaseObserver
+DatabaseObserver --> SQLite
+FlaskController ..> BouquetBuilder
+FlaskController ..> BouquetDecorator
+FlaskController ..> CardStrategy
+FlaskController ..> DeliveryStrategy
+FlaskController ..> EventPublisher
+FlaskController --> SQLite
+@enduml

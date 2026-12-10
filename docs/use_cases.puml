@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+actor "Клієнт" as C
+actor "Адміністратор" as A
+rectangle BloomSpace {
+usecase "Реєстрація / вхід" as U
+usecase "Перегляд каталогу" as K
+usecase "Оформлення замовлення" as O
+usecase "Конструктор букета" as B
+usecase "Упаковка і доставка" as D
+usecase "Кабінет / сповіщення" as N
+usecase "Керування каталогом і салонами" as M
+usecase "Зміна статусу замовлення" as S
+usecase "Керування картками" as L
+}
+C -- U
+C -- K
+C -- O
+C -- N
+B ..> O : <<extend>>
+O ..> D : <<include>>
+A -- U
+A -- M
+A -- S
+A -- L
+@enduml
